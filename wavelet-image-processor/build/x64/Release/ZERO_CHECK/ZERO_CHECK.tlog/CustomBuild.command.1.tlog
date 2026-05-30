@@ -1,0 +1,10 @@
+^D:\WORD\IMPROVING\VS\CPP\HWWL\2\WAVELET-IMAGE-PROCESSOR\BUILD\CMAKEFILES\915F9D72477266833F9CF4978644D4E0\GENERATE.STAMP.RULE
+setlocal
+C:\Users\peiyo\anaconda3\Library\bin\cmake.exe -SD:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor -BD:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/WaveletImageProcessor.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

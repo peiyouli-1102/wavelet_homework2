@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\word\improving\VS\cpp\HWWL\2\wavelet-image-processor\build\CMakeFiles\915f9d72477266833f9cf4978644d4e0\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F21E456C-108D-3BB7-A2D2-8ADC326E0EBF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

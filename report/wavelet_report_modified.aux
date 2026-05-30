@@ -1,0 +1,148 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}问题描述}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}算法描述}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}二维离散小波变换（2D-DWT）}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}周期延拓与相位补偿}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}阈值去噪}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}小波基与滤波器系数}{3}{subsection.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 小波基特性对比\relax }}{3}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:wavelet_bases}{{1}{3}{小波基特性对比\relax }{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}wavelib调库实现}{3}{subsection.2.5}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces wavelib调库实现核心代码（源自wavelet\_engine.cpp）}}{3}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}图像融合规则}{4}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}相关定理与性质}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}数值实验结果}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}手动实现与wavelib调库的正确性验证}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 完美重构验证（kodim01，3层分解，无阈值处理）\relax }}{5}{table.caption.2}\protected@file@percent }
+\newlabel{tab:perfect_recon}{{2}{5}{完美重构验证（kodim01，3层分解，无阈值处理）\relax }{table.caption.2}{}}
+\newlabel{fig:recon_orig}{{1a}{5}{原图（kodim01）\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_orig}{{a}{5}{原图（kodim01）\relax }{figure.caption.3}{}}
+\newlabel{fig:recon_haar}{{1b}{5}{Haar重构\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_haar}{{b}{5}{Haar重构\relax }{figure.caption.3}{}}
+\newlabel{fig:recon_db4}{{1c}{5}{db4重构\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_db4}{{c}{5}{db4重构\relax }{figure.caption.3}{}}
+\newlabel{fig:recon_db8}{{1d}{5}{db8重构\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_db8}{{d}{5}{db8重构\relax }{figure.caption.3}{}}
+\newlabel{fig:recon_db8lib}{{1e}{5}{db8-lib重构\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_db8lib}{{e}{5}{db8-lib重构\relax }{figure.caption.3}{}}
+\newlabel{fig:recon_db4lib}{{1f}{5}{db4-lib重构\relax }{figure.caption.3}{}}
+\newlabel{sub@fig:recon_db4lib}{{f}{5}{db4-lib重构\relax }{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 完美重构验证对比。从左至右、从上至下：原图、Haar重构（PSNR=43.24 dB）、db4手动实现重构（PSNR=15.95 dB，可见明显空间偏移）、db8手动实现重构（PSNR=13.47 dB）、db8-lib wavelib重构（PSNR=43.24 dB）、db4-lib wavelib重构（PSNR=43.25 dB）。db4/db8手动实现的重构图像出现了整体像素平移，导致逐像素比较时MSE极高，但图像内容本身未严重失真——这是卷积核不对称性在边界/相位处理不当时的典型表现。\relax }}{5}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:perfect_recon}{{1}{5}{完美重构验证对比。从左至右、从上至下：原图、Haar重构（PSNR=43.24 dB）、db4手动实现重构（PSNR=15.95 dB，可见明显空间偏移）、db8手动实现重构（PSNR=13.47 dB）、db8-lib wavelib重构（PSNR=43.24 dB）、db4-lib wavelib重构（PSNR=43.25 dB）。db4/db8手动实现的重构图像出现了整体像素平移，导致逐像素比较时MSE极高，但图像内容本身未严重失真——这是卷积核不对称性在边界/相位处理不当时的典型表现。\relax }{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}实际失真验证与问题重定位}{6}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:distortion_analysis}{{4.2}{6}{实际失真验证与问题重定位}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}暴力搜索整数平移检验}{6}{subsubsection.4.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 暴力搜索最优循环平移及其对齐后质量（kodim01，3层分解）\relax }}{6}{table.caption.4}\protected@file@percent }
+\newlabel{tab:offset_bruteforce}{{3}{6}{暴力搜索最优循环平移及其对齐后质量（kodim01，3层分解）\relax }{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}失真根源再分析}{6}{subsubsection.4.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 暴力搜索最优平移后 db4 重构图像与原始图像的残差（放大 5 倍显示）。残差图像呈现结构化的纹理和边缘鬼影，说明误差并非白噪声或平移边界伪影，而是由滤波器实现错误造成的信号相关失真。\relax }}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:bruteforce_residual}{{2}{7}{暴力搜索最优平移后 db4 重构图像与原始图像的残差（放大 5 倍显示）。残差图像呈现结构化的纹理和边缘鬼影，说明误差并非白噪声或平移边界伪影，而是由滤波器实现错误造成的信号相关失真。\relax }{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}工程应对与结论修正}{8}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}图像去噪}{8}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}不同小波基与阈值类型对比}{8}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 高斯噪声（$\sigma =0.10$）下不同小波基的去噪性能（kodim01，3层分解）\relax }}{9}{table.caption.6}\protected@file@percent }
+\newlabel{tab:denoise_wavelet}{{4}{9}{高斯噪声（$\sigma =0.10$）下不同小波基的去噪性能（kodim01，3层分解）\relax }{table.caption.6}{}}
+\newlabel{fig:denoise_noisy_img}{{3a}{10}{加噪后\relax }{figure.caption.7}{}}
+\newlabel{sub@fig:denoise_noisy_img}{{a}{10}{加噪后\relax }{figure.caption.7}{}}
+\newlabel{fig:denoise_db4man_img}{{3b}{10}{db4降噪\relax }{figure.caption.7}{}}
+\newlabel{sub@fig:denoise_db4man_img}{{b}{10}{db4降噪\relax }{figure.caption.7}{}}
+\newlabel{fig:denoise_db4lib_img}{{3c}{10}{db4-lib降噪\relax }{figure.caption.7}{}}
+\newlabel{sub@fig:denoise_db4lib_img}{{c}{10}{db4-lib降噪\relax }{figure.caption.7}{}}
+\newlabel{fig:denoise_haar_img}{{3d}{10}{haar降噪\relax }{figure.caption.7}{}}
+\newlabel{sub@fig:denoise_haar_img}{{d}{10}{haar降噪\relax }{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces 高斯噪声（$\sigma =0.10$）去噪效果对比（kodim01，软阈值$T=0.10$，3层分解）。左上：加噪图（PSNR$\approx $20.00 dB）；右上：db4手动实现去噪（PSNR=16.24 dB）；左下：db4-lib去噪（PSNR=26.07 dB）；右下：Haar去噪（PSNR=26.06 dB）。\relax }}{10}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:denoise_comparison}{{3}{10}{高斯噪声（$\sigma =0.10$）去噪效果对比（kodim01，软阈值$T=0.10$，3层分解）。左上：加噪图（PSNR$\approx $20.00 dB）；右上：db4手动实现去噪（PSNR=16.24 dB）；左下：db4-lib去噪（PSNR=26.07 dB）；右下：Haar去噪（PSNR=26.06 dB）。\relax }{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}分解层数对比}{11}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces db4-lib软阈值（$T=0.05$）下不同分解层数的去噪性能（kodim01）\relax }}{11}{table.caption.8}\protected@file@percent }
+\newlabel{tab:denoise_levels}{{5}{11}{db4-lib软阈值（$T=0.05$）下不同分解层数的去噪性能（kodim01）\relax }{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}噪声类型对比}{11}{subsubsection.4.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces 不同噪声类型下的去噪性能（db4-lib，3层，$T=0.09$）\relax }}{11}{table.caption.9}\protected@file@percent }
+\newlabel{tab:denoise_noise_type}{{6}{11}{不同噪声类型下的去噪性能（db4-lib，3层，$T=0.09$）\relax }{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}图像压缩}{12}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}不同保留比例对比}{12}{subsubsection.4.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces db4-lib小波不同保留比例的压缩性能（kodim03，3层）\relax }}{12}{table.caption.10}\protected@file@percent }
+\newlabel{tab:compress_ratio}{{7}{12}{db4-lib小波不同保留比例的压缩性能（kodim03，3层）\relax }{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}不同小波基对比}{12}{subsubsection.4.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 保留比例10\%时不同小波基的压缩性能（kodim03，3层）\relax }}{12}{table.caption.11}\protected@file@percent }
+\newlabel{tab:compress_wavelet}{{8}{12}{保留比例10\%时不同小波基的压缩性能（kodim03，3层）\relax }{table.caption.11}{}}
+\newlabel{fig:compress_orig}{{4a}{13}{原图（kodim03）\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_orig}{{a}{13}{原图（kodim03）\relax }{figure.caption.12}{}}
+\newlabel{fig:compress_haar}{{4b}{13}{Haar压缩\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_haar}{{b}{13}{Haar压缩\relax }{figure.caption.12}{}}
+\newlabel{fig:compress_db4}{{4c}{13}{db4压缩\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_db4}{{c}{13}{db4压缩\relax }{figure.caption.12}{}}
+\newlabel{fig:compress_db8}{{4d}{13}{db8压缩\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_db8}{{d}{13}{db8压缩\relax }{figure.caption.12}{}}
+\newlabel{fig:compress_db8lib}{{4e}{13}{db8-lib压缩\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_db8lib}{{e}{13}{db8-lib压缩\relax }{figure.caption.12}{}}
+\newlabel{fig:compress_db4lib}{{4f}{13}{db4-lib压缩\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:compress_db4lib}{{f}{13}{db4-lib压缩\relax }{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces 保留比例10\%时不同小波基的压缩重构效果对比（kodim03，3层）。从左至右、从上至下：原图、Haar重构（PSNR=39.43 dB）、db4手动实现重构（PSNR=20.09 dB）、db8手动实现重构（PSNR=16.91 dB）、db8-lib重构（PSNR=40.17 dB）、db4-lib重构（PSNR=40.58 dB）。db4/db8手动实现的压缩重构同样受空间偏移困扰，PSNR极低；db4-lib的压缩效果最佳，保留10\%系数即可获得40 dB以上的高质量重构。\relax }}{13}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:compress_comparison}{{4}{13}{保留比例10\%时不同小波基的压缩重构效果对比（kodim03，3层）。从左至右、从上至下：原图、Haar重构（PSNR=39.43 dB）、db4手动实现重构（PSNR=20.09 dB）、db8手动实现重构（PSNR=16.91 dB）、db8-lib重构（PSNR=40.17 dB）、db4-lib重构（PSNR=40.58 dB）。db4/db8手动实现的压缩重构同样受空间偏移困扰，PSNR极低；db4-lib的压缩效果最佳，保留10\%系数即可获得40 dB以上的高质量重构。\relax }{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces 正确实现的小波基在图像压缩任务中的PSNR--保留比例曲线（kodim03，3层）。db8-lib在高保留比例下略优于db4-lib，两者均显著优于Haar。Haar与db4-lib/db8-lib的数据分别来自独立实验测量；手动实现的db4/db8因空间偏移问题（PSNR$<21$ dB）未在图中显示。\relax }}{13}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:compress_psnr}{{5}{13}{正确实现的小波基在图像压缩任务中的PSNR--保留比例曲线（kodim03，3层）。db8-lib在高保留比例下略优于db4-lib，两者均显著优于Haar。Haar与db4-lib/db8-lib的数据分别来自独立实验测量；手动实现的db4/db8因空间偏移问题（PSNR$<21$ dB）未在图中显示。\relax }{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}图像增强}{14}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 不同增强参数的主观与客观效果（db4-lib，3层，kodim06）\relax }}{14}{table.caption.14}\protected@file@percent }
+\newlabel{tab:enhance_params}{{9}{14}{不同增强参数的主观与客观效果（db4-lib，3层，kodim06）\relax }{table.caption.14}{}}
+\newlabel{fig:enhance_orig}{{6a}{15}{原图（kodim06）\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_orig}{{a}{15}{原图（kodim06）\relax }{figure.caption.15}{}}
+\newlabel{fig:enhance_hf15}{{6b}{15}{HF1.5;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_hf15}{{b}{15}{HF1.5;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{fig:enhance_hf20}{{6c}{15}{HF2.0;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_hf20}{{c}{15}{HF2.0;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{fig:enhance_hf05}{{6d}{15}{HF0.5;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_hf05}{{d}{15}{HF0.5;LF1.0\relax }{figure.caption.15}{}}
+\newlabel{fig:enhance_lf15}{{6e}{15}{HF1.0;LF1.5\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_lf15}{{e}{15}{HF1.0;LF1.5\relax }{figure.caption.15}{}}
+\newlabel{fig:enhance_combined}{{6f}{15}{HF1.5;LF1.2\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:enhance_combined}{{f}{15}{HF1.5;LF1.2\relax }{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces 不同增强参数下的视觉效果对比（kodim06，db4-lib，3层）。从左至右、从上至下：原图（HF=1.0, LF=1.0）、边缘锐化（HF=1.5, LF=1.0）、强锐化（HF=2.0, LF=1.0）、平滑（HF=0.5, LF=1.0）、提亮（HF=1.0, LF=1.5）、综合增强（HF=1.5, LF=1.2）。强锐化（HF=2.0）时边缘出现明显过冲伪影且噪声被显著放大；综合增强（HF=1.5, LF=1.2）在细节增强与噪声控制之间取得了较好的视觉平衡。\relax }}{15}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:enhancement_comparison}{{6}{15}{不同增强参数下的视觉效果对比（kodim06，db4-lib，3层）。从左至右、从上至下：原图（HF=1.0, LF=1.0）、边缘锐化（HF=1.5, LF=1.0）、强锐化（HF=2.0, LF=1.0）、平滑（HF=0.5, LF=1.0）、提亮（HF=1.0, LF=1.5）、综合增强（HF=1.5, LF=1.2）。强锐化（HF=2.0）时边缘出现明显过冲伪影且噪声被显著放大；综合增强（HF=1.5, LF=1.2）在细节增强与噪声控制之间取得了较好的视觉平衡。\relax }{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}图像融合}{15}{subsection.4.6}\protected@file@percent }
+\newlabel{fig:fuse_srcb}{{7a}{16}{原图（kodim02）\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_srcb}{{a}{16}{原图（kodim02）\relax }{figure.caption.16}{}}
+\newlabel{fig:fuse_haar}{{7b}{16}{Haar融合\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_haar}{{b}{16}{Haar融合\relax }{figure.caption.16}{}}
+\newlabel{fig:fuse_db4}{{7c}{16}{db4融合\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_db4}{{c}{16}{db4融合\relax }{figure.caption.16}{}}
+\newlabel{fig:fuse_db8}{{7d}{16}{db8融合\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_db8}{{d}{16}{db8融合\relax }{figure.caption.16}{}}
+\newlabel{fig:fuse_db8lib}{{7e}{16}{db8-lib融合\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_db8lib}{{e}{16}{db8-lib融合\relax }{figure.caption.16}{}}
+\newlabel{fig:fuse_db4lib}{{7f}{16}{db4-lib融合\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:fuse_db4lib}{{f}{16}{db4-lib融合\relax }{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces 图像融合效果（3层）。从左至右、从上至下：源图像B（kodim02）、Haar融合、db4手动实现融合、db8手动实现融合、db8-lib融合、db4-lib融合。低频取平均保持了整体亮度与色调的平滑过渡，高频取绝对值较大者保留了两幅图像中最显著的边缘和纹理细节。db4/db8手动实现受空间偏移影响，融合结果不可用。\relax }}{16}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:fusion_result}{{7}{16}{图像融合效果（3层）。从左至右、从上至下：源图像B（kodim02）、Haar融合、db4手动实现融合、db8手动实现融合、db8-lib融合、db4-lib融合。低频取平均保持了整体亮度与色调的平滑过渡，高频取绝对值较大者保留了两幅图像中最显著的边缘和纹理细节。db4/db8手动实现受空间偏移影响，融合结果不可用。\relax }{figure.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces 不同小波基下的图像融合质量（kodim01与kodim02，3层）\relax }}{16}{table.caption.17}\protected@file@percent }
+\newlabel{tab:fuse_quality}{{10}{16}{不同小波基下的图像融合质量（kodim01与kodim02，3层）\relax }{table.caption.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}结果分析与理论适用性讨论}{17}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}手动实现偏移问题的全任务影响}{17}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}wavelib实现的正确性验证}{17}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}去噪性能的理论解释}{17}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}压缩与增强的理论讨论}{18}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}定理适用性总结}{18}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}关键实现问题与修复}{18}{section.6}\protected@file@percent }
+\bibcite{kodak}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {7}结论}{19}{section.7}\protected@file@percent }
+\bibcite{mallat}{2}
+\bibcite{donoho}{3}
+\bibcite{pywt}{4}
+\bibcite{opencv}{5}
+\bibcite{daubechies}{6}
+\bibcite{wavelib}{7}
+\gdef \@abspage@last{20}

@@ -1,0 +1,73 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}问题描述}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}算法描述}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}二维离散小波变换（2D-DWT）}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}周期延拓与相位补偿}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}阈值去噪}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}小波基与滤波器系数}{3}{subsection.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 小波基特性对比\relax }}{3}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:wavelet_bases}{{1}{3}{小波基特性对比\relax }{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}wavelib调库实现}{3}{subsection.2.5}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces wavelib调库实现核心代码（源自wavelet\_engine.cpp）}}{3}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}图像融合规则}{4}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}相关定理与性质}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}数值实验结果}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}手动实现与wavelib调库的正确性验证}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 完美重构验证（Kodak 24张图像平均，3层分解）\relax }}{5}{table.caption.2}\protected@file@percent }
+\newlabel{tab:perfect_recon}{{2}{5}{完美重构验证（Kodak 24张图像平均，3层分解）\relax }{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}图像去噪}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}不同小波基与阈值类型对比}{5}{subsubsection.4.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 高斯噪声（$\sigma =0.10$）下不同小波基的去噪性能（Kodak平均，3层分解）\relax }}{6}{table.caption.3}\protected@file@percent }
+\newlabel{tab:denoise_wavelet}{{3}{6}{高斯噪声（$\sigma =0.10$）下不同小波基的去噪性能（Kodak平均，3层分解）\relax }{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}分解层数对比}{6}{subsubsection.4.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces db4软阈值（$T=0.05$）下不同分解层数的去噪性能\relax }}{7}{table.caption.4}\protected@file@percent }
+\newlabel{tab:denoise_levels}{{4}{7}{db4软阈值（$T=0.05$）下不同分解层数的去噪性能\relax }{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}噪声类型对比}{7}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 不同噪声类型下的去噪性能（db4，3层，$T=0.08$）\relax }}{7}{table.caption.5}\protected@file@percent }
+\newlabel{tab:denoise_noise_type}{{5}{7}{不同噪声类型下的去噪性能（db4，3层，$T=0.08$）\relax }{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}图像压缩}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}不同保留比例对比}{7}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces db4小波不同保留比例的压缩性能（Kodak平均，3层）\relax }}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:compress_ratio}{{6}{7}{db4小波不同保留比例的压缩性能（Kodak平均，3层）\relax }{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}不同小波基对比}{7}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 保留比例10\%时不同小波基的压缩性能\relax }}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:compress_wavelet}{{7}{8}{保留比例10\%时不同小波基的压缩性能\relax }{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 不同小波基在图像压缩任务中的PSNR--保留比例曲线\relax }}{8}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:compress_psnr}{{1}{8}{不同小波基在图像压缩任务中的PSNR--保留比例曲线\relax }{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}图像增强}{8}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 不同增强参数的主观与客观效果（db4，3层，Kodak平均）\relax }}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:enhance_params}{{8}{9}{不同增强参数的主观与客观效果（db4，3层，Kodak平均）\relax }{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}图像融合}{9}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 不同小波基下的图像融合质量（Kodak平均）\relax }}{9}{table.caption.10}\protected@file@percent }
+\newlabel{tab:fuse_quality}{{9}{9}{不同小波基下的图像融合质量（Kodak平均）\relax }{table.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}结果分析与理论适用性讨论}{9}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}手动实现与调库实现的等价性}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}去噪性能的理论解释}{10}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}压缩性能的理论解释}{10}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}增强与融合的理论讨论}{10}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}定理适用性总结}{10}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}关键实现问题与修复}{11}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}结论}{11}{section.7}\protected@file@percent }
+\bibcite{kodak}{1}
+\bibcite{mallat}{2}
+\bibcite{donoho}{3}
+\bibcite{pywt}{4}
+\bibcite{opencv}{5}
+\bibcite{daubechies}{6}
+\bibcite{wavelib}{7}
+\gdef \@abspage@last{12}

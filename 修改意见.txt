@@ -1,0 +1,139 @@
+## 最终整合代码（可直接替换）
+
+### 1. `model.h`：给 `WaveletCoeffs` 加 padding 记录
+
+```cpp
+struct WaveletCoeffs {
+    cv::Mat LL, LH, HL, HH;
+    int level = 0;
+    int padRows = 0;   // 分解前底部填充的行数
+    int padCols = 0;   // 分解前右侧填充的列数
+};
+```
+
+### 2. `wavelet_engine.cpp`：核心替换
+
+```cpp
+// ==================== 周期延拓索引 ====================
+static int periodicIndex(int idx, int len) {
+    if (len <= 0) return 0;
+    idx = idx % len;
+    if (idx < 0) idx += len;
+    return idx;
+}
+
+// ==================== 1D DWT（只改索引，滤波器方向保持原样） ====================
+static void dwt1D(const float* src, int len, const float* lo, const float* hi, int flen,
+                  float* approx, float* detail) {
+    int half = len / 2;
+    int shift = flen / 2;
+    for (int n = 0; n < half; n++) {
+        float loSum = 0.0f, hiSum = 0.0f;
+        for (int k = 0; k < flen; k++) {
+            int idx = periodicIndex(2 * n + k - shift, len);  // <-- 周期延拓
+            loSum += src[idx] * lo[k];
+            hiSum += src[idx] * hi[k];
+        }
+        approx[n] = loSum;
+        detail[n] = hiSum;
+    }
+}
+
+// ==================== 1D IDWT（分布式累加，与分解严格对偶） ====================
+static void idwt1D(const float* a, const float* d, int halfLen,
+                   const float* loR, const float* hiR, int flen, float* dst) {
+    int len = halfLen * 2;
+    std::fill(dst, dst + len, 0.0f);
+    int shift = flen / 2;
+    for (int i = 0; i < halfLen; i++) {
+        for (int k = 0; k < flen; k++) {
+            int idx = periodicIndex(2 * i + k - shift, len);  // <-- 与分解完全相同的索引映射
+            dst[idx] += a[i] * loR[k] + d[i] * hiR[k];        // <-- 分布式累加
+        }
+    }
+}
+```
+
+### 3. `WaveletEngine::decompose`：每级强制偶数 + 周期填充
+
+```cpp
+std::vector<<WaveletCoeffs> WaveletEngine::decompose(const cv::Mat& src, int levels) {
+    std::vector<<WaveletCoeffs> result;
+    cv::Mat current = toFloat(src);
+
+    for (int i = 0; i < levels; i++) {
+        // 每级分解前确保偶数尺寸（周期填充，与内部periodicIndex一致）
+        int rows = current.rows, cols = current.cols;
+        int evenRows = (rows + 1) & ~1;
+        int evenCols = (cols + 1) & ~1;
+        int padRows = evenRows - rows;
+        int padCols = evenCols - cols;
+        if (padRows > 0 || padCols > 0) {
+            cv::Mat padded;
+            cv::copyMakeBorder(current, padded, 0, padRows, 0, padCols,
+                               cv::BORDER_WRAP);   // <-- 周期填充
+            current = padded;
+        }
+
+        WaveletCoeffs coeff;
+        coeff.level = i + 1;
+        coeff.padRows = padRows;
+        coeff.padCols = padCols;
+        kernel_->decompose2D(current, coeff.LL, coeff.LH, coeff.HL, coeff.HH);
+        result.push_back(std::move(coeff));
+        current = result.back().LL.clone();
+    }
+    return result;
+}
+```
+
+### 4. `WaveletEngine::reconstruct`：每级重构后裁剪
+
+```cpp
+cv::Mat WaveletEngine::reconstruct(const std::vector<<WaveletCoeffs>& coeffs, cv::Size originalSize) {
+    if (coeffs.empty() || !kernel_) return cv::Mat();
+
+    cv::Mat result = coeffs.back().LL.clone();
+    for (int i = (int)coeffs.size() - 1; i >= 0; i--) {
+        cv::Mat temp;
+        kernel_->reconstruct2D(result, coeffs[i].LH, coeffs[i].HL, coeffs[i].HH, temp);
+
+        // 如果这一级分解前有padding，重构后裁剪回该级输入的原始尺寸
+        if (coeffs[i].padRows > 0 || coeffs[i].padCols > 0) {
+            temp = temp(cv::Rect(0, 0, temp.cols - coeffs[i].padCols,
+                                       temp.rows - coeffs[i].padRows)).clone();
+        }
+        result = std::move(temp);
+    }
+
+    return fromFloat(result, originalSize);
+}
+```
+
+### 5. `WaveletEngine::fromFloat`：只做类型转换
+
+```cpp
+cv::Mat WaveletEngine::fromFloat(const cv::Mat& src, cv::Size /*targetSize*/) {
+    cv::Mat out;
+    src.convertTo(out, CV_8U, 255.0);
+    return out;
+}
+```
+
+---
+
+## 验证方法
+
+改完后加载任意图像，执行 **db4 或 db8** 的 3~5 级分解-重构（不做任何阈值/压缩/去噪，纯分解再重构）：
+
+```cpp
+auto coeffs = engine.decompose(img, 5);
+cv::Mat recon = engine.reconstruct(coeffs, img.size());
+double err = cv::norm(img, recon, cv::NORM_INF);
+std::cout << "Max pixel error: " << err << std::endl;
+```
+
+- **修改前**：db4/db8 会出现明显右下偏移，左上角有白边，误差极大
+- **修改后**：误差应 **≤ 1**（8U 图像）或 **<< 1e-4**（float 层面），且无偏移、无白边
+
+这套修改与 PyWavelets 的 `dwt2(img, 'db4', mode='periodization')` 在数学上等价，实现了真正的完美重构。

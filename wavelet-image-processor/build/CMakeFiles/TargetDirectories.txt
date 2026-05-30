@@ -1,0 +1,6 @@
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/glad.dir
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/imgui.dir
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/wavelib.dir
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/wavelet_app.dir
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/ALL_BUILD.dir
+D:/word/improving/VS/cpp/HWWL/2/wavelet-image-processor/build/CMakeFiles/ZERO_CHECK.dir
